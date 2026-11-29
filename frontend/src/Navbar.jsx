@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faSignOut, faTasks, faAdd, faHome } from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';
-import '../Navbar.css';
+import './Navbar.css';
 
 const NAV_ITEMS = [
     { id: 'Home', label: 'Home', icon: faHome },

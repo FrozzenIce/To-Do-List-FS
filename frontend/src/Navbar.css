@@ -232,8 +232,7 @@
 }
 
 .logout-button:hover {
-    background-color: rgba(251, 113, 133, 0.14);
-    color: var(--danger);
+    background-color: var(--danger);
 }
 
 .logout-button:active {
