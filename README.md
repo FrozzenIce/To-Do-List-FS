@@ -182,6 +182,43 @@ flowchart LR
 
 ### Project Structure
 
+
+</details>
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 19, React Router 7, Context API, Vite, Font Awesome, CSS |
+| **Backend** | Node.js, Express 5, `jsonwebtoken`, `bcryptjs`, `cors`, `dotenv` |
+| **Database** | MySQL (via `mysql2/promise` connection pool) |
+| **Tooling** | ESLint, Nodemon, Postman |
+
+---
+
+## 🏗️ Architecture
+
+The application follows a layered architecture. The frontend communicates with the Express API using HTTP requests and JWT-based authorization.
+
+```mermaid
+flowchart LR
+    A[React SPA<br/>Vite] -->|fetch + Bearer JWT| B[Express API]
+
+    B --> C[Routes]
+
+    C --> D[Authentication Middleware]
+    D --> E[Validation & Ownership Middleware]
+    E --> F[Controllers]
+    F --> G[Models<br/>Parameterized SQL]
+    G --> H[(MySQL)]
+
+    B --> I[Centralized Error Handler]
+```
+
+### Project Structure
+
 ```text
 To-Do-List-FS/
 ├── backend/
