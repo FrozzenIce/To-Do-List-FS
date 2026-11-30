@@ -1,112 +1,221 @@
-# To-Do List — Full Stack
+ <div align="center">
 
-A full-stack To-Do List web application built to practice and demonstrate backend development, REST APIs, authentication, database management, middleware, validation, and automated testing.
+# ✅ To-Do List — Full Stack
 
-> 🚧 **Project Status:** Backend development and testing are complete. Frontend development is the next major stage.
+**A full-stack task manager with JWT authentication, categories, priorities and a themeable React dashboard.**
+
+Built with a layered **Express 5 + MySQL** REST API and a **React 19 + Vite** frontend.
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express_5-000000?style=for-the-badge&logo=express&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
+[Features](#-features) •
+[Screenshots](#-screenshots) •
+[Tech Stack](#-tech-stack) •
+[Getting Started](#-getting-started) •
+[API Reference](#-api-reference)
+
+</div>
 
 ---
 
 ## 📌 Overview
 
-This project is a full-stack To-Do List application designed around a RESTful backend and a planned modern web frontend.
+This is a To-Do List application built as a **backend-first** project. Instead of keeping everything in the browser, the application uses a structured REST API to handle authentication, authorization, validation and database access. A React single-page application sits on top of the API.
 
-The project started with the backend and focuses on building a properly structured API rather than keeping the application as a simple frontend-only task manager.
+Each user's tasks and categories are private. Protected database operations use the authenticated user's ID obtained from the JWT, preventing users from accessing or modifying another user's data.
 
-The backend handles authentication, user management, task management, authorization, validation, middleware, and database operations.
+### Development Approach
 
-A frontend will be added as the next major phase of development.
+The project was developed in phases, starting with the backend:
+
+1. Designed the MySQL database schema and relationships.
+2. Built the REST API using Express with a layered architecture.
+3. Implemented authentication, validation, authorization and error handling.
+4. Tested backend endpoints independently using Postman.
+5. Developed the React frontend and integrated it with the API.
+6. Added application-wide state management, theme customization and UI improvements.
+
+This approach helped establish and test the backend independently before connecting the frontend.
 
 ---
 
 ## ✨ Features
 
-### 🔐 Authentication & Authorization
+<table>
+<tr>
+<td width="50%" valign="top">
 
-* User registration
-* User login
-* Authentication middleware
-* Protected routes
-* User-specific access control
-* Password handling
-* Authentication validation
+### 🔐 Authentication
 
-### 👤 User Management
+- Register and log in with **username or email**
+- Passwords hashed using **bcrypt**
+- Stateless **JWT** authentication (1-day expiry)
+- Protected routes on both the API and the UI
+- Restore authenticated sessions
+- Change password
+- Edit profile information after verifying the current password
+- Delete account
 
-* Create user accounts
-* Retrieve user information
-* Update user information
-* Delete users
-* Protected user operations
+</td>
+<td width="50%" valign="top">
 
 ### ✅ Task Management
 
-* Create tasks
-* View tasks
-* Update tasks
-* Delete tasks
-* User-specific tasks
-* Protected task operations
-* Task validation
+- Create, edit and delete tasks
+- Three statuses: **Pending → In Progress → Completed**
+- Four priority levels: **None, Low, Medium, High**
+- Assign tasks to custom categories
+- Search tasks by title
+- Filter by status, priority and category
 
-### 🛡️ Middleware & Validation
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-* Authentication middleware
-* Task-related middleware
-* Request validation
-* Authorization checks
-* Centralized handling of backend requests
+### 🗂️ Categories
 
-### 🧪 Testing
+- User-defined categories
+- A permanent **`NONE`** category is created for each user during registration
+- Registration creates the user and default category in one database transaction
+- Rename or delete custom categories
+- The `NONE` category is protected from modification and deletion
+- Prevent duplicate category names for the same user
 
-The backend has been tested across its implemented functionality, including authentication, user operations, task operations, middleware, validation, and error-handling scenarios.
+</td>
+<td width="50%" valign="top">
+
+### 📊 Dashboard & UI
+
+- Stat cards for total, pending, in-progress and completed tasks
+- Recent tasks list
+- **Light / Dark / System** theme
+- **5 accent palettes**: Violet, Blue, Emerald, Rose, Amber
+- Persistent theme and palette preferences
+- Confirmation dialogs for destructive actions
+- Responsive sidebar navigation
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 🛡️ Backend Engineering
+
+- Layered architecture: **routes → middleware → controllers → models**
+- Request validation middleware for write endpoints
+- Authentication and resource-ownership middleware
+- Parameterized SQL queries using a `mysql2` connection pool to prevent SQL injection
+- Account deletion removes associated tasks and categories inside a single transaction
+- Consistent JSON responses with success indicators and resource-specific data
+- Centralized error handling
+
+</td>
+</tr>
+</table>
 
 ---
 
-## 🏗️ Project Structure
+## 📸 Screenshots
+
+Screenshots are stored in [`docs/screenshots/`](docs/screenshots/).
+
+| Login | Dashboard |
+|:---:|:---:|
+| ![Login](docs/screenshots/login-light.png) | ![Dashboard](docs/screenshots/dashboard-light.png) |
+| **All Tasks (search & filters)** | **Create / Edit Task** |
+| ![All Tasks](docs/screenshots/all-tasks-light.png) | ![Create / Edit Modal](docs/screenshots/create-edit-task-light.png) |
+| **Categories** | **Account Settings & Themes** |
+| ![Categories](docs/screenshots/categories-light.png) | ![Account Settings](docs/screenshots/account-settings-light.png) |
+
+<details>
+<summary><b>🌙 Dark mode</b></summary>
+
+<br>
+
+| Login | Dashboard |
+|:---:|:---:|
+| ![Login](docs/screenshots/login-dark.png) | ![Dashboard](docs/screenshots/dashboard-dark.png) |
+| **All Tasks (search & filters)** | **Create / Edit Task** |
+| ![All Tasks](docs/screenshots/all-tasks-dark.png) | ![Create / Edit Modal](docs/screenshots/create-edit-task-dark.png) |
+| **Categories** | **Account Settings & Themes** |
+| ![Categories](docs/screenshots/categories-dark.png) | ![Account Settings](docs/screenshots/account-settings-dark.png) |
+
+</details>
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 19, React Router 7, Context API, Vite, Font Awesome, CSS |
+| **Backend** | Node.js, Express 5, `jsonwebtoken`, `bcryptjs`, `cors`, `dotenv` |
+| **Database** | MySQL (via `mysql2/promise` connection pool) |
+| **Tooling** | ESLint, Nodemon, Postman |
+
+---
+
+## 🏗️ Architecture
+
+The application follows a layered architecture. The frontend communicates with the Express API using HTTP requests and JWT-based authorization.
+
+```mermaid
+flowchart LR
+    A[React SPA<br/>Vite] -->|fetch + Bearer JWT| B[Express API]
+
+    B --> C[Routes]
+
+    C --> D[Authentication Middleware]
+    D --> E[Validation & Ownership Middleware]
+    E --> F[Controllers]
+    F --> G[Models<br/>Parameterized SQL]
+    G --> H[(MySQL)]
+
+    B --> I[Centralized Error Handler]
+```
+
+### Project Structure
 
 ```text
 To-Do-List-FS/
-│
 ├── backend/
-│   ├── controllers/
+│   ├── config/
+│   │   └── db.js
+│   ├── controller/
 │   ├── middleware/
+│   ├── models/
 │   ├── routes/
-│   ├── ...
-│   │
-│   └── ...
+│   ├── .env.example
+│   ├── app.js
+│   ├── server.js
+│   └── package.json
 │
-├── .gitignore
-├── readme.md
-└── ...
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   ├── *.jsx
+│   │   └── *.css
+│   ├── .env.example
+│   └── package.json
+│
+├── database/
+│   └── schema.sql
+│
+├── docs/
+│   └── screenshots/
+│
+└── README.md
 ```
-
-> The structure may change as the project moves into frontend development.
-
----
-
-## 🛠️ Tech Stack
-
-### Backend
-
-* Node.js
-* Express.js
-* JavaScript
-* REST API
-* Middleware-based architecture
-* Database integration
-
-### Frontend
-
-**Planned**
-
-* React
-
-### Development & Testing
-
-* Git
-* GitHub
-* API testing
-* Automated backend tests
 
 ---
 
@@ -114,213 +223,267 @@ To-Do-List-FS/
 
 ### Prerequisites
 
-Make sure the following are installed on your system:
+- **Node.js** and npm
+- **MySQL Server**
+- Git
 
-* [Node.js](https://nodejs.org/)
-* npm
-* Git
-* A database supported by the backend configuration
-
----
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/FrozzenIce/To-Do-List-FS.git
-```
-
-```bash
 cd To-Do-List-FS
 ```
 
----
+### 2. Set up the database
 
-### 2. Navigate to the Backend
+Create the database and tables using the provided schema:
+
+```bash
+mysql -u root -p < database/schema.sql
+```
+
+This creates the `todo_app` database, its tables and the initial priority records.
+
+<details>
+<summary>View database schema</summary>
+
+```sql
+CREATE DATABASE IF NOT EXISTS todo_app;
+USE todo_app;
+
+CREATE TABLE users (
+    user_id    INT AUTO_INCREMENT PRIMARY KEY,
+    username   VARCHAR(50)  NOT NULL UNIQUE,
+    email      VARCHAR(100) NOT NULL UNIQUE,
+    password   VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE priorities (
+    priority_id   INT AUTO_INCREMENT PRIMARY KEY,
+    priority_name VARCHAR(20) NOT NULL
+);
+
+INSERT INTO priorities (priority_name)
+VALUES ('None'), ('Low'), ('Medium'), ('High');
+
+CREATE TABLE categories (
+    category_id   INT AUTO_INCREMENT PRIMARY KEY,
+    category_name VARCHAR(50) NOT NULL,
+    user_id       INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE tasks (
+    task_id     INT AUTO_INCREMENT PRIMARY KEY,
+    title       VARCHAR(255) NOT NULL,
+    status      ENUM('0', '1', '2') NOT NULL DEFAULT '0',
+    priority_id INT NOT NULL DEFAULT 1,
+    category_id INT NOT NULL,
+    user_id     INT NOT NULL,
+    created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (priority_id) REFERENCES priorities(priority_id),
+    FOREIGN KEY (category_id) REFERENCES categories(category_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+```
+
+**Task status mapping:**
+
+| Value | Status |
+|---|---|
+| `0` | Pending |
+| `1` | In Progress |
+| `2` | Completed |
+
+</details>
+
+### 3. Configure and run the backend
 
 ```bash
 cd backend
-```
-
----
-
-### 3. Install Dependencies
-
-```bash
 npm install
+cp .env.example .env
 ```
 
----
-
-### 4. Configure Environment Variables
-
-Create a `.env` file inside the backend directory and configure the required environment variables.
-
-Example:
+Update `backend/.env` with your MySQL credentials and a secure JWT secret:
 
 ```env
 PORT=5000
-
-HOST=your_host
-DBUSER=username
-DBPASSWORD=database_password
-DATABASE=your_db_name
-
-JWT_SECRET=your_secret_key
+HOST=localhost
+DBUSER=root
+DBPASSWORD=your_mysql_password
+DATABASE=todo_app
+JWT_SECRET=replace_with_a_long_random_string
 ```
 
-> Use the environment variables required by the current backend configuration. Never commit real credentials, API keys, database passwords, or JWT secrets to GitHub.
-
----
-
-### 5. Start the Backend
-
-For development:
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-Or, if the project uses the standard Node start command:
-
-```bash
-npm start
-```
-
-The API should then be available at the configured local port.
-
----
-
-## 🔌 API
-
-The backend provides REST API endpoints for authentication, users, and tasks.
-
-The API is structured around protected and public routes, with authentication middleware used where authorization is required.
-
-### Main API Areas
-
-| Area           | Purpose                                              |
-| -------------- | ---------------------------------------------------- |
-| Authentication | Registration and login                               |
-| Users          | User account management                              |
-| Tasks          | Creating and managing tasks                          |
-| Middleware     | Authentication, authorization and request processing |
-
-Detailed API documentation can be added as the project continues to develop.
-
----
-
-## 🗺️ Roadmap
-
-### 🚧 Yet to Implement
-
-* [ ] Frontend
-
-  * [ ] React-based frontend
-  * [ ] Connect frontend to the existing backend API
-  * [ ] Authentication interface
-  * [ ] User management interface
-  * [ ] Task management interface
-
-### 💡 Possible Future Features
-
-These features are being considered but are **not currently fixed plans**:
-
-* [ ] Application themes
-* [ ] Dark/light/custom themes
-* [ ] Email-based password recovery
-* [ ] Password reset through email
-* [ ] Email confirmation / verification
-* [ ] Additional account and authentication features
-
-> The roadmap is subject to change as the project develops.
-
----
-
-## 📈 Development Status
-
-| Component               | Status        |
-| ----------------------- | ------------- |
-| Backend                 | ✅ Complete    |
-| Authentication          | ✅ Implemented |
-| User Management         | ✅ Implemented |
-| Task Management         | ✅ Implemented |
-| Middleware              | ✅ Implemented |
-| Backend Testing         | ✅ Complete    |
-| Frontend                | 🚧 Planned    |
-| React Integration       | 🚧 Planned    |
-| Themes                  | 💡 Possible   |
-| Email Password Recovery | 💡 Possible   |
-| Email Confirmation      | 💡 Possible   |
-
----
-
-## 🎯 Project Goals
-
-The main goals of this project are to:
-
-* Build a complete full-stack application
-* Gain practical experience with backend development
-* Understand REST API design
-* Work with authentication and authorization
-* Practice middleware and request validation
-* Work with databases
-* Write and run backend tests
-* Connect a frontend application to a REST API
-* Improve understanding of real-world project structure
-
----
-
-## 🔄 Development Approach
-
-The project is being developed in stages:
+The API will run at:
 
 ```text
-Backend
-   ↓
-API & Authentication
-   ↓
-Testing
-   ↓
-Frontend
-   ↓
-Full-Stack Integration
-   ↓
-Optional Features
+http://localhost:5000
 ```
 
-The backend is intentionally developed and tested before moving on to the frontend.
+### 4. Configure and run the frontend
+
+Open a second terminal from the project root:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+```
+
+Update `frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+The frontend will run at:
+
+```text
+http://localhost:5173
+```
+
+Open **http://localhost:5173**, create an account and start adding tasks. 🎉
 
 ---
 
-## 📚 What I Learned
+## 📡 API Reference
 
-This project has provided practical experience with:
+**Base URL:** `http://localhost:5000/api`
 
-* Backend application architecture
-* Express.js
-* REST APIs
-* Authentication
-* Authorization
-* Middleware
-* Database operations
-* API validation
-* Error handling
-* Automated testing
-* Git and GitHub workflow
-* Structuring a larger JavaScript project
+🔒 indicates that the endpoint requires the `Authorization: Bearer <token>` header.
+
+### Authentication — `/api/auth`
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|:---:|
+| `POST` | `/register` | Register an account and create its default `NONE` category | No |
+| `POST` | `/login` | Log in using username/email and password; returns a JWT | No |
+| `GET` | `/me` | Get the current user's profile | 🔒 |
+| `PUT` | `/me` | Update username and email after current-password verification | 🔒 |
+| `PUT` | `/change-password` | Change password using current and new passwords | 🔒 |
+| `DELETE` | `/me` | Delete the account and associated data | 🔒 |
+
+**Registration request body**
+
+```json
+{
+    "username": "john",
+    "email": "john@example.com",
+    "password": "your_password"
+}
+```
+
+**Login request body**
+
+```json
+{
+    "identifier": "john",
+    "password": "your_password"
+}
+```
+
+**Profile update request body**
+
+```json
+{
+    "username": "john",
+    "email": "john@example.com",
+    "password": "your_current_password"
+}
+```
+
+**Change password request body**
+
+```json
+{
+    "currentPassword": "your_current_password",
+    "newPassword": "your_new_password"
+}
+```
+
+### Tasks — `/api/tasks`
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|:---:|
+| `POST` | `/` | Create a task | 🔒 |
+| `GET` | `/` | List the user's tasks | 🔒 |
+| `GET` | `/:taskId` | Get a specific task | 🔒 |
+| `PUT` | `/:taskId` | Update a task | 🔒 |
+| `DELETE` | `/:taskId` | Delete a task | 🔒 |
+| `GET` | `/search?keyword=` | Search tasks by title | 🔒 |
+| `GET` | `/status/:status` | Filter by status (`0`, `1`, `2`) | 🔒 |
+| `GET` | `/priority/:priorityId` | Filter by priority | 🔒 |
+| `GET` | `/category/:categoryId` | Filter by category | 🔒 |
+
+**Task request body**
+
+```json
+{
+    "taskTitle": "Finish project report",
+    "taskPriorityId": 4,
+    "taskCategoryId": 2,
+    "taskStatus": 0
+}
+```
+
+### Categories — `/api/category`
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|:---:|
+| `POST` | `/` | Create a category using `categoryName` | 🔒 |
+| `GET` | `/` | List the user's categories | 🔒 |
+| `GET` | `/:categoryId` | Get a specific category | 🔒 |
+| `PUT` | `/:categoryId` | Rename a category (except `NONE`) | 🔒 |
+| `DELETE` | `/:categoryId` | Delete a category (except `NONE`) | 🔒 |
+
+**Category request body**
+
+```json
+{
+    "categoryName": "Work"
+}
+```
+
+### Priorities — `/api/priority`
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|:---:|
+| `GET` | `/` | List all priority levels | No |
+| `GET` | `/:priorityId` | Get a specific priority | No |
+
+### Health — `/api/health`
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|:---:|
+| `GET` | `/api/health` | Check whether the API is running | No |
 
 ---
 
-## 👨‍💻 Author
+## 👤 Author
 
-**FrozzenIce**
+**Pranjal** — B.E. Information Technology, NCIT (Pokhara University)
 
-GitHub: [@FrozzenIce](https://github.com/FrozzenIce)
+[![GitHub](https://img.shields.io/badge/GitHub-FrozzenIce-181717?style=flat&logo=github)](https://github.com/FrozzenIce)
 
 ---
 
-## 📄 License
+<div align="center">
 
-This project does not currently specify a license.
+If you found this project useful, consider giving it a ⭐
 
-If a license is added later, this section will be updated accordingly.
+</div>
