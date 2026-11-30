@@ -1,0 +1,222 @@
+.categories-page {
+    width: 100%;
+    max-width: 1400px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 32px;
+    color: var(--text-color, #ffffff);
+}
+
+.categories-header {
+    margin-bottom: 30px;
+}
+
+.categories-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+.categories-header p {
+    margin: 0;
+    color: var(--muted-text, #a0a0a0);
+    font-size: 14px;
+}
+
+.category-create-section,
+.category-list-section {
+    padding: 22px;
+    border: 1px solid var(--border-color, #303030);
+    border-radius: 10px;
+    background: var(--card-background, #1e1e1e);
+}
+
+.category-create-section {
+    margin-bottom: 24px;
+}
+
+.category-create-section h2,
+.category-list-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.category-create-form {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.category-create-form input,
+.category-edit-form input {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color, #404040);
+    border-radius: 7px;
+    outline: none;
+    background: var(--input-background, #292929);
+    color: var(--text-color, #ffffff);
+    font: inherit;
+}
+
+.category-create-form input:focus,
+.category-edit-form input:focus {
+    border-color: var(--accent-color, #8b5cf6);
+}
+
+.category-create-form button,
+.category-actions button {
+    padding: 10px 15px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.category-create-form button {
+    border: none;
+    background: var(--accent-color, #8b5cf6);
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.category-create-form button:disabled,
+.category-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.category-actions button:hover:not(:disabled),
+.category-create-form button:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+.categories-message {
+    margin: 0 0 20px;
+    font-size: 14px;
+}
+
+.categories-message.error {
+    color: #ef6464;
+}
+
+.categories-message.success {
+    color: #4ade80;
+}
+
+.category-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.category-list-header span {
+    color: var(--muted-text, #a0a0a0);
+    font-size: 13px;
+}
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--border-color, #303030);
+    border-radius: 8px;
+}
+
+.category-item-info h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.category-item-info span {
+    color: var(--muted-text, #a0a0a0);
+    font-size: 12px;
+}
+
+.category-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.category-edit-button,
+.category-save-button {
+    border: 1px solid var(--border-color, #404040);
+    background: transparent;
+    color: var(--text-color, #ffffff);
+}
+
+.category-delete-button,
+.category-cancel-button {
+    border: 1px solid var(--border-color, #404040);
+    background: transparent;
+    color: #ef6464;
+}
+
+.categories-empty {
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.categories-empty h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.categories-empty p {
+    margin: 0;
+    color: var(--muted-text, #a0a0a0);
+    font-size: 14px;
+}
+
+.categories-loading,
+.categories-error {
+    padding: 40px 32px;
+}
+
+.categories-error p {
+    color: #ef6464;
+}
+
+@media (max-width: 600px) {
+    .categories-page {
+        padding: 22px 16px;
+    }
+
+    .category-create-section,
+    .category-list-section {
+        padding: 16px;
+    }
+
+    .category-create-form {
+        flex-direction: column;
+    }
+
+    .category-create-form button {
+        width: 100%;
+    }
+
+    .category-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-actions {
+        width: 100%;
+    }
+}

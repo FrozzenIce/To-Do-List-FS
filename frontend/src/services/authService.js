@@ -17,3 +17,24 @@ export function login(credentials) {
 export function getCurrentUser() {
     return request('/auth/me');
 }
+
+export function updateProfile(profileData) {
+    return request('/auth/me', {
+        method: 'PUT',
+        body: JSON.stringify(profileData),
+    });
+}
+
+export function changePassword(passwordData) {
+    return request('/auth/change-password', {
+        method: 'PUT',
+        body: JSON.stringify(passwordData),
+    });
+}
+
+export function deleteAccount(password) {
+    return request('/auth/me', {
+        method: 'DELETE',
+        body: JSON.stringify({ password }),
+    });
+}

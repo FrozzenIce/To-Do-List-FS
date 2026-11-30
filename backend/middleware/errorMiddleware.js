@@ -3,8 +3,12 @@ module.exports = (err, req, res, next) => {
 
     const status = err.status || 500;
 
+    const message = status >= 500
+        ? 'Something went wrong on our end. Please try again later.'
+        : err.message || 'Your request could not be completed.';
+
     res.status(status).json({
         success: false,
-        message: err.message || 'Internal Server Error'
+        message
     });
-}
+};

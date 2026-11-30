@@ -8,72 +8,54 @@ import {
 import Navbar from './Navbar.jsx';
 import Login from './Login.jsx';
 import Signup from './Signup.jsx';
+import Dashboard from './Dashboard.jsx';
+import AllTasks from './AllTasks.jsx';
+import Categories from './Categories.jsx';
+import AccountSettings from './AccountSettings.jsx';
+
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { TaskProvider } from './context/TaskContext.jsx';
+
+import './styles/App.css';
 
 function AppLayout() {
     return (
-        <div className="app-layout">
-            <Navbar />
+        <TaskProvider>
+            <div className="app-layout">
+                <Navbar />
 
-            <main className="app-content">
-                <Outlet />
-            </main>
-        </div>
+                <main className="app-content">
+                    <Outlet />
+                </main>
+            </div>
+        </TaskProvider>
     );
 }
 
-function PlaceholderPage({ title, description }) {
-    return (
-        <div className="page-content">
-            <h1>{title}</h1>
-            <p>{description}</p>
-        </div>
-    );
-}
-
-export default function App() {
+function App() {
     return (
         <Routes>
-            {/* Public authentication pages */}
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
 
-            {/* Protected application pages */}
             <Route element={<ProtectedRoute />}>
                 <Route element={<AppLayout />}>
-                    <Route
-                        path="/"
-                        element={
-                            <PlaceholderPage
-                                title="Dashboard"
-                                description="Welcome to your To Do List application."
-                            />
-                        }
-                    />
+                    <Route path="/" element={<Dashboard />} />
+
+                    <Route path="/tasks" element={<AllTasks />} />
 
                     <Route
-                        path="/tasks"
-                        element={
-                            <PlaceholderPage
-                                title="All Tasks"
-                                description="Your tasks will appear here."
-                            />
-                        }
+                        path="/categories"
+                        element={<Categories />}
                     />
 
                     <Route
                         path="/account"
-                        element={
-                            <PlaceholderPage
-                                title="Account Settings"
-                                description="Manage your account details here."
-                            />
-                        }
+                        element={<AccountSettings />}
                     />
                 </Route>
             </Route>
 
-            {/* Unknown routes */}
             <Route
                 path="*"
                 element={<Navigate to="/" replace />}
@@ -81,3 +63,5 @@ export default function App() {
         </Routes>
     );
 }
+
+export default App;

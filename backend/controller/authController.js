@@ -2,6 +2,7 @@ const User = require('../models/User');
 const Category = require('../models/Category');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const db = require('../config/db');
 
 /**
  * User Login Handler
@@ -89,15 +90,20 @@ exports.changePassword = async (req, res, next) => {
 }
 
 /**
- * Create a new user
+ * Create a new user and their permanent NONE category.
+ *
+ * Both operations run in one transaction. If either fails,
+ * neither record is saved.
  *
  * @param {Object} req - Express request object.
  * @param {Object} res - Express response object.
  * @param {Function} next - Express next middleware function.
- * @returns {Promise<void>} Sends a JSON response after creating the user account.
- * @throws {Error} Passes any unexpected error to the error-handling middleware.
+ * @returns {Promise<void>} Sends a response after account creation.
  */
 exports.register = async (req, res, next) => {
+    const connection = await db.getConnection();
+    let transactionStarted = false;
+
     try {
         const { username, email, password } = req.body;
 
@@ -105,25 +111,38 @@ exports.register = async (req, res, next) => {
         const existingEmail = await User.findByEmailOrUsername(email);
 
         if (existingUsername.length > 0) {
-            const conflict = new Error('Username already taken');
-            conflict.status = 409;
-            return next(conflict);
+            const error = new Error('Username already taken');
+            error.status = 409;
+            return next(error);
         }
 
         if (existingEmail.length > 0) {
-            const conflict = new Error('Email already taken');
-            conflict.status = 409;
-            return next(conflict);
+            const error = new Error('Email already taken');
+            error.status = 409;
+            return next(error);
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
-        const result = await User.createUser({
-            username,
-            email,
-            password: hashedPassword
-        });
 
-        await Category.createNoneCategory(result.insertId)
+        await connection.beginTransaction();
+        transactionStarted = true;
+
+        const result = await User.createUser(
+            {
+                username,
+                email,
+                password: hashedPassword
+            },
+            connection
+        );
+
+        await Category.createNoneCategory(
+            result.insertId,
+            connection
+        );
+
+        await connection.commit();
+        transactionStarted = false;
 
         res.status(201).json({
             success: true,
@@ -131,9 +150,19 @@ exports.register = async (req, res, next) => {
             userId: result.insertId
         });
     } catch (err) {
+        if (transactionStarted) {
+            try {
+                await connection.rollback();
+            } catch (rollbackError) {
+                console.error('Registration rollback failed:', rollbackError);
+            }
+        }
+
         next(err);
+    } finally {
+        connection.release();
     }
-}
+};
 
 /**
  * Delete a user
@@ -147,31 +176,40 @@ exports.register = async (req, res, next) => {
 exports.deleteUser = async (req, res, next) => {
     try {
         const userId = req.user.user_id;
-
         const { password } = req.body;
 
-        const result = await User.findByEmailOrUsername(req.user.username);
+        // Include the stored password hash for verification.
+        const result = await User.findByEmailOrUsername(
+            req.user.username,
+            true
+        );
+
         if (result.length === 0) {
             const deletionError = new Error('User not found');
+            deletionError.status = 404;
             return next(deletionError);
         }
 
         const user = result[0];
+
         const isMatch = await bcrypt.compare(password, user.password);
+
         if (!isMatch) {
             const deletionError = new Error('Current password invalid');
             deletionError.status = 401;
             return next(deletionError);
         }
+
         await User.deleteUser(userId);
-        res.json({
+
+        return res.json({
             success: true,
-            message: 'User deleted'
+            message: 'User deleted',
         });
     } catch (err) {
         next(err);
     }
-}
+};
 
 /**
  * Update user details

@@ -1,0 +1,507 @@
+/* ==============================
+   Account Settings Page
+============================== */
+
+.settings-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px;
+    box-sizing: border-box;
+    color: var(--text-primary);
+}
+
+.settings-page h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.settings-description {
+    color: var(--text-secondary);
+    margin: 0 0 28px;
+    font-size: 14px;
+}
+
+/* ==============================
+   Settings Cards
+============================== */
+
+.settings-card {
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+.settings-card h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.settings-card > p {
+    margin: 0 0 22px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==============================
+   Appearance Settings
+============================== */
+
+.appearance-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.appearance-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 16px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        border-color var(--duration-fast) var(--ease-snappy),
+        background-color var(--duration-fast) var(--ease-snappy),
+        transform var(--duration-fast) var(--ease-snappy);
+}
+
+.appearance-option:hover {
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+.appearance-option.selected {
+    border-color: var(--accent-primary);
+    background: var(--bg-primary);
+    box-shadow: inset 0 0 0 1px var(--accent-primary);
+}
+
+.appearance-option-label {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.appearance-option-description {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.appearance-current {
+    margin: 18px 0 0 !important;
+    font-size: 13px !important;
+}
+
+.appearance-current strong {
+    color: var(--text-primary);
+}
+
+/* ==============================
+   Forms and Inputs
+============================== */
+
+.settings-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.settings-card label,
+.settings-dialog label {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.settings-card input,
+.settings-dialog input {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    outline: none;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.settings-card input:focus,
+.settings-dialog input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+}
+
+.settings-card input::placeholder,
+.settings-dialog input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+.settings-button,
+.delete-button,
+.dialog-cancel {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.settings-button {
+    align-self: flex-start;
+    margin-top: 12px;
+    background: var(--accent-primary);
+    color: #FFFFFF;
+}
+
+.delete-button {
+    background: var(--danger);
+    color: #FFFFFF;
+}
+
+.dialog-cancel {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.settings-button:hover,
+.delete-button:hover,
+.dialog-cancel:hover {
+    opacity: 0.85;
+}
+
+.settings-button:active,
+.delete-button:active,
+.dialog-cancel:active {
+    transform: scale(0.98);
+}
+
+.settings-button:disabled,
+.delete-button:disabled,
+.dialog-cancel:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ==============================
+   Danger Zone
+============================== */
+
+.danger-zone {
+    border-color: color-mix(in srgb, var(--danger) 40%, var(--border-color));
+}
+
+.danger-zone h2 {
+    color: var(--danger);
+}
+
+.danger-zone > p {
+    margin-bottom: 18px;
+}
+
+/* ==============================
+   Success and Error Messages
+============================== */
+
+.settings-message {
+    padding: 12px 14px;
+    border-radius: 7px;
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.settings-message.error {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 10%, var(--bg-surface));
+    border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
+}
+
+.settings-message.success {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 10%, var(--bg-surface));
+    border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
+}
+
+/* ==============================
+   Dialog Overlay
+============================== */
+
+.settings-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+/* ==============================
+   Dialog
+============================== */
+
+.settings-dialog {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    animation: settings-dialog-enter 0.2s ease-out;
+}
+
+.settings-dialog h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    font-weight: 650;
+}
+
+.settings-dialog > p {
+    margin: 0 0 18px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.settings-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.settings-dialog input {
+    margin-bottom: 8px;
+}
+
+/* ==============================
+   Profile Change Preview
+============================== */
+
+.profile-change-preview {
+    padding: 12px 14px;
+    margin: 16px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    overflow-wrap: anywhere;
+}
+
+.profile-change-preview p {
+    margin: 8px 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.profile-change-preview strong {
+    color: var(--text-primary);
+}
+
+/* ==============================
+   Deletion Warning
+============================== */
+
+.delete-warning {
+    color: var(--danger) !important;
+}
+
+/* ==============================
+   Dialog Actions
+============================== */
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.dialog-actions .settings-button {
+    align-self: auto;
+    margin-top: 0;
+}
+
+/* ==============================
+   Dialog Animation
+============================== */
+
+@keyframes settings-dialog-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==============================
+   Responsive Layout
+============================== */
+
+@media (max-width: 768px) {
+    .settings-page {
+        padding: 22px 16px;
+    }
+
+    .settings-page h1 {
+        font-size: 24px;
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+
+    .appearance-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-page {
+        padding: 18px 12px;
+    }
+
+    .settings-card {
+        padding: 16px;
+    }
+
+    .settings-dialog {
+        padding: 20px;
+    }
+
+    .dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .dialog-actions button {
+        width: 100%;
+    }
+}
+
+/* ==============================
+   Accent Color Palettes
+============================== */
+
+.palette-section {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-color);
+}
+
+.palette-section h3 {
+    margin: 0 0 8px;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.palette-section > p {
+    margin: 0 0 16px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.palette-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.palette-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 76px;
+    padding: 12px 10px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--duration-fast) var(--ease-snappy),
+        transform var(--duration-fast) var(--ease-snappy);
+}
+
+.palette-option:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-hover);
+}
+
+.palette-option.selected {
+    border: 2px solid var(--accent-primary);
+    padding: 11px 9px;
+}
+
+.palette-swatch {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-surface);
+    box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.palette-label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.palette-option:focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 3px;
+}

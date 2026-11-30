@@ -1,3 +1,4 @@
+
 import {
     createContext,
     useContext,
@@ -34,7 +35,6 @@ export function AuthProvider({ children }) {
 
                 setUser(response.user);
             } catch (error) {
-                // Only remove the token if authentication failed.
                 if (error.status === 401 || error.status === 403) {
                     localStorage.removeItem('token');
                     setToken(null);
@@ -48,14 +48,16 @@ export function AuthProvider({ children }) {
         restoreSession();
     }, []);
 
-    // Authenticate the user and retrieve their profile.
+    // Authenticate the user.
     async function login(credentials) {
         const response = await loginUser(credentials);
 
         const authToken = response.token;
 
         if (!authToken) {
-            throw new Error('Login response did not contain a token');
+            throw new Error(
+                'Login response did not contain a token'
+            );
         }
 
         localStorage.setItem('token', authToken);
@@ -68,13 +70,21 @@ export function AuthProvider({ children }) {
 
             return userResponse;
         } catch (error) {
-            // Roll back authentication if retrieving the profile fails.
             localStorage.removeItem('token');
             setToken(null);
             setUser(null);
 
             throw error;
         }
+    }
+
+    // Retrieve the latest user profile.
+    async function refreshUser() {
+        const response = await getCurrentUser();
+
+        setUser(response.user);
+
+        return response.user;
     }
 
     // Log out the current user.
@@ -92,6 +102,7 @@ export function AuthProvider({ children }) {
         isAuthenticated: Boolean(token && user),
         login,
         logout,
+        refreshUser,
     };
 
     return (
@@ -101,7 +112,6 @@ export function AuthProvider({ children }) {
     );
 }
 
-// Custom hook for accessing authentication state.
 export function useAuth() {
     const context = useContext(AuthContext);
 

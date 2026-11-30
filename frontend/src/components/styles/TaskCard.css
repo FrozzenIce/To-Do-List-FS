@@ -1,0 +1,131 @@
+.task-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 20px;
+    border: 1px solid var(--border-color, #303030);
+    border-radius: 10px;
+    background: var(--card-background, #1e1e1e);
+    color: var(--text-color, #ffffff);
+    transition: border-color 0.2s ease;
+}
+
+.task-card:hover {
+    border-color: var(--accent-color, #8b5cf6);
+}
+
+.task-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-card-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.task-card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.task-status {
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--input-background, #292929);
+}
+
+.status-0 {
+    color: #e5b95c;
+}
+
+.status-1 {
+    color: #60a5fa;
+}
+
+.status-2 {
+    color: #4ade80;
+}
+
+.task-card-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--muted-text, #a0a0a0);
+}
+
+.task-priority {
+    font-weight: 600;
+}
+
+.priority-1 {
+    color: var(--muted-text, #a0a0a0);
+}
+
+.priority-2 {
+    color: #60a5fa;
+}
+
+.priority-3 {
+    color: #e5b95c;
+}
+
+.priority-4 {
+    color: #ef6464;
+}
+
+.task-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.task-card-actions button {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color, #404040);
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.task-edit-button {
+    color: var(--text-color, #ffffff);
+}
+
+.task-edit-button:hover {
+    background: var(--input-background, #292929);
+}
+
+.task-delete-button {
+    color: #ef6464;
+}
+
+.task-delete-button:hover {
+    background: rgb(239 100 100 / 10%);
+}
+
+@media (max-width: 600px) {
+    .task-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-card-actions {
+        width: 100%;
+    }
+}
