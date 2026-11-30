@@ -10,7 +10,7 @@ const TASK_COLUMNS = `
  * @param {Object} task - Task data.
  * @param {number} task.priority_id - Priority ID.
  * @param {number} task.category_id - Category ID.
- * @param {string} task.status - Task status.
+ * @param {string|number} task.status - Task status (0, 1, or 2).
  * @param {string} task.title - Task title.
  * @param {number} task.user_id - User ID.
  * @returns {Promise<Object>} The database insert result.
@@ -20,13 +20,15 @@ const createTask = async (task) => {
         INSERT INTO tasks (priority_id, category_id, status, title, user_id)
         VALUES (?, ?, ?, ?, ?)
     `;
+
     const [result] = await db.query(sql, [
         task.priority_id,
         task.category_id,
-        task.status,
+        String(task.status),
         task.title,
         task.user_id,
     ]);
+
     return result;
 };
 
@@ -43,6 +45,7 @@ const getAllTasks = async (userId) => {
         WHERE user_id = ?
         ORDER BY created_at DESC
     `;
+
     const [rows] = await db.query(sql, [userId]);
     return rows;
 };
@@ -60,6 +63,7 @@ const getTaskById = async (id, userId) => {
         FROM tasks
         WHERE task_id = ? AND user_id = ?
     `;
+
     const [rows] = await db.query(sql, [id, userId]);
     return rows;
 };
@@ -77,6 +81,7 @@ const getTaskByCategory = async (categoryId, userId) => {
         FROM tasks
         WHERE category_id = ? AND user_id = ?
     `;
+
     const [rows] = await db.query(sql, [categoryId, userId]);
     return rows;
 };
@@ -84,7 +89,7 @@ const getTaskByCategory = async (categoryId, userId) => {
 /**
  * Get tasks by status.
  *
- * @param {string} status - The task status.
+ * @param {string|number} status - The task status.
  * @param {number} userId - User ID.
  * @returns {Promise<Array>} An array of tasks with the given status.
  */
@@ -94,7 +99,8 @@ const getTaskByStatus = async (status, userId) => {
         FROM tasks
         WHERE status = ? AND user_id = ?
     `;
-    const [rows] = await db.query(sql, [status, userId]);
+
+    const [rows] = await db.query(sql, [String(status), userId]);
     return rows;
 };
 
@@ -111,6 +117,7 @@ const getTaskByPriority = async (priorityId, userId) => {
         FROM tasks
         WHERE priority_id = ? AND user_id = ?
     `;
+
     const [rows] = await db.query(sql, [priorityId, userId]);
     return rows;
 };
@@ -122,7 +129,7 @@ const getTaskByPriority = async (priorityId, userId) => {
  * @param {Object} task - Updated task data.
  * @param {number} task.priority_id - Priority ID.
  * @param {number} task.category_id - Category ID.
- * @param {string} task.status - Task status.
+ * @param {string|number} task.status - Task status (0, 1, or 2).
  * @param {string} task.title - Task title.
  * @param {number} userId - User ID.
  * @returns {Promise<Object>} The database update result.
@@ -137,14 +144,16 @@ const updateTask = async (id, task, userId) => {
             title = ?
         WHERE task_id = ? AND user_id = ?
     `;
+
     const [result] = await db.query(sql, [
         task.priority_id,
         task.category_id,
-        task.status,
+        String(task.status),
         task.title,
         id,
         userId
     ]);
+
     return result;
 };
 
@@ -160,6 +169,7 @@ const deleteTask = async (id, userId) => {
         DELETE FROM tasks
         WHERE task_id = ? AND user_id = ?
     `;
+
     const [result] = await db.query(sql, [id, userId]);
     return result;
 };
@@ -178,6 +188,7 @@ const searchTask = async (keyword, userId) => {
         WHERE title LIKE ? AND user_id = ?
         ORDER BY created_at DESC
     `;
+
     const [rows] = await db.query(sql, [`%${keyword}%`, userId]);
     return rows;
 };

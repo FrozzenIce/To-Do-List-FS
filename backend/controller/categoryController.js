@@ -1,27 +1,43 @@
 const Category = require('../models/Category');
 
+function isNoneCategory(category) {
+    return category?.category_name?.trim().toUpperCase() === 'NONE';
+}
+
 /**
- * Create category
- *
- * @param {Object} req - Express request object.
- * @param {Object} res - Express response object.
- * @param {Function} next - Express next middleware function.
- * @returns {Promise<void>} Sends a JSON response after creating the category.
- * @throws {Error} Passes any unexpected error to the error-handling middleware.
+ * Create category.
  */
 exports.createCategory = async (req, res, next) => {
     try {
         const userId = req.user.user_id;
         const { categoryName } = req.body;
 
-        const existingCategoryName = await Category.getCategoryByName(categoryName, userId);
-        if (existingCategoryName.length > 0) {
-            const creationError = new Error('Category with name already exists');
-            creationError.status = 409;
-            return next(creationError);
+        if (typeof categoryName !== 'string' || !categoryName.trim()) {
+            const error = new Error('Category name is required.');
+            error.status = 400;
+            return next(error);
         }
 
-        const result = await Category.createCategory(categoryName, userId);
+        const normalizedName = categoryName.trim();
+
+        if (normalizedName.toUpperCase() === 'NONE') {
+            const error = new Error('"NONE" is a reserved category name.');
+            error.status = 400;
+            return next(error);
+        }
+
+        const existingCategoryName = await Category.getCategoryByName(
+            normalizedName,
+            userId
+        );
+
+        if (existingCategoryName.length > 0) {
+            const error = new Error('Category with name already exists.');
+            error.status = 409;
+            return next(error);
+        }
+
+        const result = await Category.createCategory(normalizedName, userId);
 
         res.json({
             success: true,
@@ -31,42 +47,35 @@ exports.createCategory = async (req, res, next) => {
     } catch (err) {
         next(err);
     }
-
-}
+};
 
 /**
- * Delete category
- *
- * @param {Object} req - Express request object.
- * @param {Object} res - Express response object.
- * @param {Function} next - Express next middleware function.
- * @returns {Promise<void>} Sends a JSON response after deleting the category.
- * @throws {Error} Passes any unexpected error to the error-handling middleware.
+ * Delete category.
  */
 exports.deleteCategory = async (req, res, next) => {
     try {
         const userId = req.user.user_id;
         const categoryId = req.category.category_id;
 
-        await Category.deleteCategory(categoryId, userId);
+        if (isNoneCategory(req.category)) {
+            const error = new Error('The NONE category is permanent and cannot be deleted.');
+            error.status = 403;
+            return next(error);
+        }
+
+        const result = await Category.deleteCategory(categoryId, userId);
 
         res.json({
             success: true,
             message: 'Category deleted'
-        })
+        });
     } catch (err) {
         next(err);
     }
-}
+};
 
 /**
- * Update category
- *
- * @param {Object} req - Express request object.
- * @param {Object} res - Express response object.
- * @param {Function} next - Express next middleware function.
- * @returns {Promise<void>} Sends a JSON response after updating the category.
- * @throws {Error} Passes any unexpected error to the error-handling middleware.
+ * Update category.
  */
 exports.updateCategory = async (req, res, next) => {
     try {
@@ -74,67 +83,88 @@ exports.updateCategory = async (req, res, next) => {
         const categoryId = req.category.category_id;
         const { categoryName } = req.body;
 
-        const existingCategoryName = await Category.getCategoryByName(categoryName, userId);
-        if (existingCategoryName.length > 0 && existingCategoryName[0].category_id !== categoryId) {
-            const updateError = new Error('Category with name already exists');
-            updateError.status = 409;
-            return next(updateError);
+        if (isNoneCategory(req.category)) {
+            const error = new Error('The NONE category is permanent and cannot be edited.');
+            error.status = 403;
+            return next(error);
         }
 
-        await Category.updateCategory(categoryId, userId, categoryName);
+        if (typeof categoryName !== 'string' || !categoryName.trim()) {
+            const error = new Error('Category name is required.');
+            error.status = 400;
+            return next(error);
+        }
+
+        const normalizedName = categoryName.trim();
+
+        if (normalizedName.toUpperCase() === 'NONE') {
+            const error = new Error('"NONE" is a reserved category name.');
+            error.status = 400;
+            return next(error);
+        }
+
+        const existingCategoryName = await Category.getCategoryByName(
+            normalizedName,
+            userId
+        );
+
+        if (
+            existingCategoryName.length > 0 &&
+            existingCategoryName[0].category_id !== categoryId
+        ) {
+            const error = new Error('Category with name already exists.');
+            error.status = 409;
+            return next(error);
+        }
+
+        const result = await Category.updateCategory(
+            categoryId,
+            userId,
+            normalizedName
+        );
+
+        if (result.affectedRows === 0) {
+            const error = new Error('Category could not be updated.');
+            error.status = 404;
+            return next(error);
+        }
 
         res.json({
             success: true,
             message: 'Category updated'
         });
     } catch (err) {
-        next(err)
+        next(err);
     }
-}
+};
 
 /**
- * Get all categories
- *
- * @param {Object} req - Express request object.
- * @param {Object} res - Express response object.
- * @param {Function} next - Express next middleware function.
- * @returns {Promise<void>} Sends a JSON response containing all categories.
- * @throws {Error} Passes any unexpected error to the error-handling middleware.
+ * Get all categories.
  */
-
 exports.getAllCategories = async (req, res, next) => {
     try {
         const userId = req.user.user_id;
-
         const categories = await Category.getAllCategories(userId);
 
         res.json({
             success: true,
             categories
-        })
-
+        });
     } catch (err) {
-        next(err)
+        next(err);
     }
-}
+};
 
 /**
- * Get category by ID
- *
- * @param {Object} req - Express request object.
- * @param {Object} res - Express response object.
- * @param {Function} next - Express next middleware function.
- * @returns {Promise<void>} Sends a JSON response containing the category.
- * @throws {Error} Passes any unexpected error to the error-handling middleware.
+ * Get category by ID.
  */
 exports.getCategoryById = async (req, res, next) => {
     try {
         res.json({
             success: true,
             category: req.category
-        })
-
+        });
     } catch (err) {
-        next(err)
+        next(err);
     }
-}
+};

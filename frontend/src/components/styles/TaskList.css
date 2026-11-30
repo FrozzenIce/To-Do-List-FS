@@ -1,0 +1,30 @@
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.task-list-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 24px;
+    border: 1px dashed var(--border-color, #404040);
+    border-radius: 10px;
+    text-align: center;
+    color: var(--text-color, #ffffff);
+}
+
+.task-list-empty h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.task-list-empty p {
+    margin: 0;
+    color: var(--muted-text, #a0a0a0);
+    font-size: 14px;
+}

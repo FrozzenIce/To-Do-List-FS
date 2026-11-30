@@ -1,0 +1,121 @@
+.signup-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 36px;
+    border: 1px solid var(--border-color, #303030);
+    border-radius: 12px;
+    background: var(--card-background, #1e1e1e);
+    color: var(--text-color, #ffffff);
+}
+
+.signup-header {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.signup-header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+.signup-header p {
+    margin: 0;
+    color: var(--muted-text, #a0a0a0);
+}
+
+.signup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.signup-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signup-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color, #404040);
+    border-radius: 7px;
+    outline: none;
+    background: var(--input-background, #292929);
+    color: var(--text-color, #ffffff);
+    font: inherit;
+}
+
+.signup-field input:focus {
+    border-color: var(--accent-color, #8b5cf6);
+}
+
+.signup-field input::placeholder {
+    color: var(--muted-text, #888888);
+}
+
+.signup-error {
+    margin: 0 0 16px;
+    color: #ef6464;
+    font-size: 14px;
+}
+
+.signup-submit {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: var(--accent-color, #8b5cf6);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.signup-submit:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+.signup-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.signup-footer {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted-text, #a0a0a0);
+}
+
+.signup-footer a {
+    color: var(--accent-color, #a78bfa);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .signup-card {
+        padding: 26px 20px;
+    }
+}

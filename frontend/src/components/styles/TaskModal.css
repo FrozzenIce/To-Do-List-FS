@@ -1,0 +1,150 @@
+.task-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(0 0 0 / 65%);
+    backdrop-filter: blur(3px);
+}
+
+.task-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 28px;
+    border: 1px solid var(--border-color, #303030);
+    border-radius: 12px;
+    background: var(--card-background, #1e1e1e);
+    color: var(--text-color, #ffffff);
+    box-shadow: 0 15px 50px rgb(0 0 0 / 30%);
+}
+
+.task-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.task-modal-header h2 {
+    margin: 0 0 7px;
+    font-size: 22px;
+}
+
+.task-modal-header p {
+    margin: 0;
+    color: var(--muted-text, #a0a0a0);
+    font-size: 14px;
+}
+
+.task-modal-close {
+    padding: 0 5px;
+    border: none;
+    background: transparent;
+    color: var(--muted-text, #a0a0a0);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.task-modal-close:hover {
+    color: var(--text-color, #ffffff);
+}
+
+.task-modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+.task-modal-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.task-modal-field input,
+.task-modal-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color, #404040);
+    border-radius: 7px;
+    outline: none;
+    background: var(--input-background, #292929);
+    color: var(--text-color, #ffffff);
+    font: inherit;
+}
+
+.task-modal-field input:focus,
+.task-modal-field select:focus {
+    border-color: var(--accent-color, #8b5cf6);
+}
+
+.task-modal-field select {
+    cursor: pointer;
+}
+
+.task-modal-error {
+    margin: 0 0 16px;
+    color: #ef6464;
+    font-size: 14px;
+}
+
+.task-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.task-modal-actions button {
+    padding: 11px 18px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.task-modal-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.task-modal-cancel {
+    border: 1px solid var(--border-color, #404040);
+    background: transparent;
+    color: var(--text-color, #ffffff);
+}
+
+.task-modal-submit {
+    border: none;
+    background: var(--accent-color, #8b5cf6);
+    color: #ffffff;
+}
+
+.task-modal-actions button:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+    .task-modal {
+        padding: 22px 18px;
+    }
+
+    .task-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .task-modal-actions button {
+        width: 100%;
+    }
+}
