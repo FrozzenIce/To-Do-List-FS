@@ -47,5 +47,3 @@ temp/
 .nycrc
 /docs/*.png
 /docs/*.excalidraw
-
-*.sql
