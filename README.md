@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 # ✅ To-Do List — Full Stack
 
@@ -17,9 +17,9 @@ Built with a layered **Express 5 + MySQL** REST API and a **React 19 + Vite** fr
 [Screenshots](#-screenshots) •
 [Tech Stack](#-tech-stack) •
 [Getting Started](#-getting-started) •
-[API Reference](#-api-reference) •
+[API Reference](#-api-reference)
 
-<!-- 🎬 DEMO: replace with a GIF or video link once recorded (see the demo guide) -->
+<!-- Replace with a GIF or video link once recorded -->
 <!-- ![Demo](docs/screenshots/demo.gif) -->
 
 </div>
@@ -28,9 +28,22 @@ Built with a layered **Express 5 + MySQL** REST API and a **React 19 + Vite** fr
 
 ## 📌 Overview
 
-This is a To-Do List built as a **backend-first** project. Most to-do apps keep everything in the browser. This one has a structured REST API that handles authentication, authorization, validation and database access. A React single-page app sits on top of the API.
+This is a To-Do List built as a **backend-first** project. Instead of keeping everything in the browser, the application uses a structured REST API to handle authentication, authorization, validation and database access. A React single-page application sits on top of the API.
 
-Each user's tasks and categories are private. Every query is scoped to the user ID inside the JWT, so one user can never read or change another user's data.
+Each user's tasks and categories are private. Every protected database operation is scoped to the authenticated user's ID obtained from the JWT, preventing users from accessing or modifying another user's data.
+
+### Development Approach
+
+The project was developed in phases, starting with the backend:
+
+1. Designed the MySQL database schema and relationships.
+2. Built the REST API using Express with a layered architecture.
+3. Implemented authentication, validation, authorization and error handling.
+4. Tested backend endpoints independently using Postman.
+5. Developed the React frontend and integrated it with the API.
+6. Added application-wide state management, theme customization and UI improvements.
+
+This approach helped establish and test the backend independently before connecting the frontend.
 
 ---
 
@@ -41,21 +54,26 @@ Each user's tasks and categories are private. Every query is scoped to the user 
 <td width="50%" valign="top">
 
 ### 🔐 Authentication
+
 - Register and log in with **username or email**
 - Passwords hashed with **bcrypt**
 - Stateless **JWT** sessions (1-day expiry)
 - Protected routes on both the API and the UI
-- Change password, edit profile, delete account
+- Change password
+- Edit profile information
+- Delete account
 
 </td>
 <td width="50%" valign="top">
 
 ### ✅ Task Management
+
 - Create, edit and delete tasks
 - Three statuses: **Pending → In Progress → Completed**
 - Four priority levels: **None, Low, Medium, High**
 - Assign tasks to custom categories
-- Search by title, plus filters by status, priority and category
+- Search tasks by title
+- Filter by status, priority and category
 
 </td>
 </tr>
@@ -63,19 +81,25 @@ Each user's tasks and categories are private. Every query is scoped to the user 
 <td width="50%" valign="top">
 
 ### 🗂️ Categories
+
 - User-defined categories
-- A permanent **`NONE`** category is created for each user at sign-up (in a DB transaction)
-- Rename or delete categories (`NONE` is protected)
+- A permanent **`NONE`** category is created for each user during registration
+- Category creation and registration use database transactions
+- Rename or delete categories
+- The `NONE` category is protected from modification and deletion
 
 </td>
 <td width="50%" valign="top">
 
 ### 📊 Dashboard & UI
+
 - Stat cards for total, pending, in-progress and completed tasks
 - Recent tasks list
 - **Light / Dark / System** theme
-- **5 accent palettes**: violet, blue, emerald, rose, amber
+- **5 accent palettes**: Violet, Blue, Emerald, Rose, Amber
+- Persistent theme and palette preferences
 - Confirmation dialogs for destructive actions
+- Responsive sidebar navigation
 
 </td>
 </tr>
@@ -83,12 +107,14 @@ Each user's tasks and categories are private. Every query is scoped to the user 
 <td colspan="2" valign="top">
 
 ### 🛡️ Backend Engineering
+
 - Layered architecture: **routes → middleware → controllers → models**
-- Request validation middleware for every write endpoint
+- Request validation middleware for write endpoints
 - Ownership-check middleware for task and category routes
-- Parameterized SQL queries with a `mysql2` connection pool, to prevent SQL injection
+- Parameterized SQL queries using a `mysql2` connection pool to prevent SQL injection
 - Account deletion cascades through tasks and categories inside a single **transaction**
-- Consistent `{ success, message, data }` JSON responses
+- Consistent JSON response structure with success indicators and resource-specific data
+- Centralized error handling
 
 </td>
 </tr>
@@ -98,7 +124,7 @@ Each user's tasks and categories are private. Every query is scoped to the user 
 
 ## 📸 Screenshots
 
-> Screenshots live in [`docs/screenshots/`](docs/screenshots/).
+Screenshots are stored in [`docs/screenshots/`](docs/screenshots/).
 
 | Login | Dashboard |
 |:---:|:---:|
@@ -110,6 +136,7 @@ Each user's tasks and categories are private. Every query is scoped to the user 
 
 <details>
 <summary><b>🌙 Dark mode</b></summary>
+
 <br>
 
 | Login | Dashboard |
@@ -128,10 +155,10 @@ Each user's tasks and categories are private. Every query is scoped to the user 
 
 | Layer | Technology |
 |---|---|
-| **Frontend** | React 19, React Router 7, Context API, Vite, Font Awesome, plain CSS |
+| **Frontend** | React 19, React Router 7, Context API, Vite, Font Awesome, CSS |
 | **Backend** | Node.js, Express 5, `jsonwebtoken`, `bcryptjs`, `cors`, `dotenv` |
 | **Database** | MySQL (via `mysql2/promise` connection pool) |
-| **Tooling** | ESLint, Nodemon |
+| **Tooling** | ESLint, Nodemon, Postman |
 
 ---
 
@@ -140,7 +167,7 @@ Each user's tasks and categories are private. Every query is scoped to the user 
 ```mermaid
 flowchart LR
     A[React SPA<br/>Vite] -- "fetch + Bearer JWT" --> B[Express API]
-    B --> C[Auth Middleware<br/>JWT verify]
+    B --> C[Auth Middleware<br/>JWT Verification]
     C --> D[Validation &<br/>Ownership Middleware]
     D --> E[Controllers]
     E --> F[Models<br/>Parameterized SQL]
@@ -152,25 +179,27 @@ flowchart LR
 ```text
 To-Do-List-FS/
 ├── backend/
-│   ├── config/          # MySQL connection pool
-│   ├── controller/      # Request handlers (auth, task, category, priority)
-│   ├── middleware/      # JWT auth, validation, ownership checks, errors
-│   ├── models/          # SQL queries per table
-│   ├── routes/          # Express routers
-│   ├── app.js           # Express app setup
-│   └── server.js        # Entry point
+│   ├── config/              # MySQL connection pool
+│   ├── controller/          # Request handlers
+│   ├── middleware/          # Authentication, validation, ownership, errors
+│   ├── models/               # Database queries
+│   ├── routes/               # Express routers
+│   ├── app.js                # Express app setup
+│   └── server.js             # Server entry point
 │
 ├── frontend/
 │   ├── public/
 │   └── src/
-│       ├── components/  # TaskCard, TaskList, TaskModal, ConfirmDialog, ProtectedRoute
-│       ├── context/     # AuthContext, TaskContext, ThemeContext
-│       ├── services/    # API client + per-resource services
-│       ├── styles/      # Page-level CSS
-│       └── *.jsx        # Pages: Dashboard, AllTasks, Categories, AccountSettings, Login, Signup
+│       ├── components/       # Reusable UI components
+│       ├── context/          # AuthContext, TaskContext, ThemeContext
+│       ├── services/         # API client and resource services
+│       ├── *.jsx             # Application pages and components
+│       ├── *.css             # Component and page styles
+│       ├── App.jsx
+│       └── main.jsx
 │
 ├── database/
-│   └── schema.sql       # Tables + seed data for priorities
+│   └── schema.sql            # Tables and priority seed data
 │
 └── README.md
 ```
@@ -198,7 +227,7 @@ mysql -u root -p < database/schema.sql
 ```
 
 <details>
-<summary>View schema</summary>
+<summary>View database schema</summary>
 
 ```sql
 CREATE DATABASE IF NOT EXISTS todo_app;
@@ -229,7 +258,7 @@ CREATE TABLE categories (
 CREATE TABLE tasks (
     task_id     INT AUTO_INCREMENT PRIMARY KEY,
     title       VARCHAR(255) NOT NULL,
-    status      ENUM('0', '1', '2') NOT NULL DEFAULT '0',  -- 0 Pending, 1 In Progress, 2 Completed
+    status      ENUM('0', '1', '2') NOT NULL DEFAULT '0',
     priority_id INT NOT NULL DEFAULT 1,
     category_id INT NOT NULL,
     user_id     INT NOT NULL,
@@ -237,9 +266,17 @@ CREATE TABLE tasks (
     updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (priority_id) REFERENCES priorities(priority_id),
     FOREIGN KEY (category_id) REFERENCES categories(category_id),
-    FOREIGN KEY (user_id)     REFERENCES users(user_id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 ```
+
+**Task status mapping:**
+
+| Value | Status |
+|---|---|
+| `0` | Pending |
+| `1` | In Progress |
+| `2` | Completed |
 
 </details>
 
@@ -248,11 +285,10 @@ CREATE TABLE tasks (
 ```bash
 cd backend
 npm install
-cp .env.example .env   # then fill in your values
-npm run dev            # starts on http://localhost:5000
+cp .env.example .env
 ```
 
-**`backend/.env`**
+Update `backend/.env` with your MySQL credentials and JWT secret.
 
 ```env
 PORT=5000
@@ -263,20 +299,37 @@ DATABASE=todo_app
 JWT_SECRET=replace_with_a_long_random_string
 ```
 
-### 4. Configure and run the frontend
+Start the backend:
 
 ```bash
-cd ../frontend
-npm install
-cp .env.example .env
-npm run dev            # starts on http://localhost:5173
+npm run dev
 ```
 
-**`frontend/.env`**
+The API will run at `http://localhost:5000`.
+
+### 4. Configure and run the frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+```
+
+Update `frontend/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+The frontend will run at `http://localhost:5173`.
 
 Open **http://localhost:5173**, create an account and start adding tasks. 🎉
 
@@ -284,30 +337,32 @@ Open **http://localhost:5173**, create an account and start adding tasks. 🎉
 
 ## 📡 API Reference
 
-Base URL: `http://localhost:5000/api`. 🔒 = needs the `Authorization: Bearer <token>` header.
+**Base URL:** `http://localhost:5000/api`
+
+🔒 indicates that the endpoint requires the `Authorization: Bearer <token>` header.
 
 <details open>
-<summary><b>Auth</b> — <code>/api/auth</code></summary>
+<summary><b>Authentication</b> — <code>/api/auth</code></summary>
 
-| Method | Endpoint | Description | |
+| Method | Endpoint | Description | Authentication |
 |---|---|---|:---:|
-| `POST` | `/register` | Create an account (also creates the `NONE` category) | |
-| `POST` | `/login` | Log in with `identifier` (username/email) + `password` and get a JWT | |
+| `POST` | `/register` | Register an account and create its default `NONE` category | No |
+| `POST` | `/login` | Log in using username/email and password; returns a JWT | No |
 | `GET` | `/me` | Get the current user's profile | 🔒 |
-| `PUT` | `/me` | Update username / email | 🔒 |
-| `PUT` | `/change-password` | Change password (`currentPassword`, `newPassword`) | 🔒 |
-| `DELETE` | `/me` | Delete the account and all its data | 🔒 |
+| `PUT` | `/me` | Update username and email | 🔒 |
+| `PUT` | `/change-password` | Change password using current and new passwords | 🔒 |
+| `DELETE` | `/me` | Delete the account and associated data | 🔒 |
 
 </details>
 
 <details>
 <summary><b>Tasks</b> — <code>/api/tasks</code></summary>
 
-| Method | Endpoint | Description | |
+| Method | Endpoint | Description | Authentication |
 |---|---|---|:---:|
 | `POST` | `/` | Create a task | 🔒 |
-| `GET` | `/` | List all of the user's tasks (newest first) | 🔒 |
-| `GET` | `/:taskId` | Get one task | 🔒 |
+| `GET` | `/` | List the user's tasks (newest first) | 🔒 |
+| `GET` | `/:taskId` | Get a specific task | 🔒 |
 | `PUT` | `/:taskId` | Update a task | 🔒 |
 | `DELETE` | `/:taskId` | Delete a task | 🔒 |
 | `GET` | `/search?keyword=` | Search tasks by title | 🔒 |
@@ -315,14 +370,14 @@ Base URL: `http://localhost:5000/api`. 🔒 = needs the `Authorization: Bearer <
 | `GET` | `/priority/:priorityId` | Filter by priority | 🔒 |
 | `GET` | `/category/:categoryId` | Filter by category | 🔒 |
 
-**Task body**
+**Task request body**
 
 ```json
 {
-  "taskTitle": "Finish project report",
-  "taskPriorityId": 4,
-  "taskCategoryId": 2,
-  "taskStatus": 0
+    "taskTitle": "Finish project report",
+    "taskPriorityId": 4,
+    "taskCategoryId": 2,
+    "taskStatus": 0
 }
 ```
 
@@ -331,13 +386,13 @@ Base URL: `http://localhost:5000/api`. 🔒 = needs the `Authorization: Bearer <
 <details>
 <summary><b>Categories</b> — <code>/api/category</code></summary>
 
-| Method | Endpoint | Description | |
+| Method | Endpoint | Description | Authentication |
 |---|---|---|:---:|
-| `POST` | `/` | Create a category (`categoryName`) | 🔒 |
+| `POST` | `/` | Create a category using `categoryName` | 🔒 |
 | `GET` | `/` | List the user's categories | 🔒 |
-| `GET` | `/:categoryId` | Get one category | 🔒 |
-| `PUT` | `/:categoryId` | Rename a category (not `NONE`) | 🔒 |
-| `DELETE` | `/:categoryId` | Delete a category (not `NONE`) | 🔒 |
+| `GET` | `/:categoryId` | Get a specific category | 🔒 |
+| `PUT` | `/:categoryId` | Rename a category (except `NONE`) | 🔒 |
+| `DELETE` | `/:categoryId` | Delete a category (except `NONE`) | 🔒 |
 
 </details>
 
@@ -347,7 +402,7 @@ Base URL: `http://localhost:5000/api`. 🔒 = needs the `Authorization: Bearer <
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/priority` | List all priority levels |
-| `GET` | `/api/priority/:priorityId` | Get one priority |
+| `GET` | `/api/priority/:priorityId` | Get a specific priority |
 | `GET` | `/api/health` | Health check |
 
 </details>
