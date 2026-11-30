@@ -45,6 +45,7 @@ temp/
 .parcel-cache/
 .eslintcache
 .nycrc
-/docs
+/docs/*.png
+/docs/*.excalidraw
 
 *.sql
