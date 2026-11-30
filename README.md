@@ -308,6 +308,8 @@ cp .env.example .env
 
 Update `backend/.env` with your MySQL credentials and a secure JWT secret:
 
+Never commit real credentials, API keys, database passwords or JWT secrets to GitHub.
+
 ```env
 PORT=5000
 HOST=localhost
